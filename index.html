@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Floaty">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#fbe1ee">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Floaty YouTube Player</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand"><span class="heart">♥</span>
+  <span class="brand-title" id="tvName">My TV</span>
+</div>
+    <div class="window-actions">
+      <button class="icon-btn" id="gearBtn" title="설정">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="player-card">
+      <div class="video-slot" id="videoSlot">
+        <div class="video-wrap">
+          <div id="player"></div>
+          <div id="videoFallback" class="video-fallback">YouTube 링크를 추가해 재생하세요</div>
+          <div class="mini-controls"><button id="miniPrev">|◀</button><button id="miniPlay">▶</button><button id="miniNext">▶|</button><button id="miniExpand">⤒</button></div>
+        </div>
+      </div>
+      <div class="now-playing">
+        <div class="track-meta"><div class="eyebrow">NOW PLAYING</div><div id="currentTitle" class="current-title">재생할 영상이 없습니다</div><div id="currentSubtitle" class="muted">플레이리스트에서 영상을 선택하세요</div></div>
+        <div class="np-actions"><button id="openYoutube" class="round-btn" title="유튜브에서 열기">↗</button></div>
+      </div>
+      <div class="seek-row"><span id="currentTime">00:00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><span id="duration">00:00</span></div>
+      <div class="controls">
+        <button id="shuffleBtn" class="control-btn" title="랜덤 재생">⤨</button>
+        <button id="prevBtn" class="control-btn" title="이전 영상">|◀</button>
+        <button id="backBtn" class="control-btn" title="10초 뒤로">↶10</button>
+        <button id="playBtn" class="play-btn" title="재생">▶</button>
+        <button id="forwardBtn" class="control-btn" title="10초 앞으로">10↷</button>
+        <button id="nextBtn" class="control-btn" title="다음 영상">▶|</button>
+        <button id="repeatBtn" class="control-btn" title="반복 모드">↻</button>
+      </div>
+      <div class="seek-row"><span>음량</span><input id="volumeBar" type="range" min="0" max="100" aria-label="음량"></div>
+      <div class="seek-row"><span>배속</span><select id="speedSelect" aria-label="재생 속도"><option value="0.25">0.25배속</option><option value="0.5">0.5배속</option><option value="0.75">0.75배속</option><option value="1">1.0배속</option><option value="1.25">1.25배속</option><option value="1.5">1.5배속</option><option value="1.75">1.75배속</option><option value="2">2.0배속</option></select></div>
+      <div class="status-line"><span id="playStatus">준비됨</span><span id="shuffleStatus">순차 재생 · 반복 끔</span></div>
+    </section>
+
+    <section class="playlist-section">
+      <div class="section-heading"><div><div class="eyebrow">SEARCH</div><h2>검색 · 구독</h2></div><button id="loadSubscriptionsBtn" class="small-btn">구독 불러오기</button></div>
+      <div class="import-row"><input id="searchInput" type="text" placeholder="유튜브 검색" enterkeyhint="search"><button id="searchBtn" class="primary-btn">검색</button></div>
+      <div id="subscriptionItems" class="playlist-items compact-list hidden"></div>
+      <div id="browseSection" class="hidden">
+        <div class="section-heading" style="margin-top:12px"><div id="browseTitle" class="current-title"></div><button id="closeBrowseBtn" class="small-btn">닫기</button></div>
+        <div id="browseResults" class="playlist-items"></div>
+      </div>
+    </section>
+
+    <section class="playlist-section">
+      <div class="section-heading"><div><div class="eyebrow">PLAYLIST</div><h2>플레이리스트</h2></div><div class="heading-actions"><button id="togglePlaylistBtn" class="small-btn" title="목록 접기/펼치기">▾</button><button id="renamePlaylistBtn" class="small-btn">이름 변경</button><button id="newPlaylistBtn" class="small-btn">＋ 목록</button><button id="settingsBtn" class="small-btn">⚙ 설정</button></div></div>
+      <div class="playlist-toolbar"><select id="playlistSelect" aria-label="플레이리스트 선택"></select><button id="deletePlaylistBtn" class="small-btn">삭제</button></div>
+      <div class="import-row"><input id="urlInput" type="text" placeholder="YouTube 영상 또는 플레이리스트 URL"><button id="importBtn" class="primary-btn">추가</button></div>
+      <div id="playlistHint" class="hint">영상 카드를 드래그해 순서를 바꾸거나 더블클릭해 재생하세요.</div>
+      <div id="playlistItems" class="playlist-items"></div>
+    </section>
+
+
+  </main>
+  <dialog id="nameDialog"><form method="dialog"><label id="nameLabel" for="nameInput"></label><input id="nameInput" type="text" maxlength="60"><div class="heading-actions"><button class="primary-btn" value="ok">저장</button><button class="small-btn" value="cancel">취소</button></div></form></dialog>
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="overlay-bar"><button id="closeSettingsBtn" class="small-btn">← 돌아가기</button><span>설정 (재생은 계속됩니다)</span></div>
+    <iframe id="settingsFrame" title="설정" src="about:blank"></iframe>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="theme.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

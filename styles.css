@@ -1,0 +1,163 @@
+*{box-sizing:border-box}
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#f4f5fa;background:#11131a}
+
+/* ===== 기본 틀 + 파스텔 색상 ===== */
+body{
+  --panel:#fffafdee;--panel2:#fbeaf3;--text:#51394a;--muted:#8d7286;
+  --accent:#ee7fb0;--accentText:#fff;--line:#8a6478;--danger:#d9486e;
+  margin:0;min-width:0;min-height:0;height:100vh;height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;color:var(--text);
+  background:linear-gradient(160deg,var(--bg1,#fbe1ee),var(--bg2,#e8e0fb) 55%,var(--bg3,#dcebfb));background-size:cover;background-position:center;
+}
+button,input,select{font:inherit}
+.hidden{display:none!important}
+
+/* ===== 버튼 공통 (말랑 스타일) ===== */
+button{cursor:pointer;color:inherit;border:0;font-weight:700;transition:transform .12s,box-shadow .12s,filter .12s}
+.control-btn,.play-btn,.icon-btn,.round-btn,.small-btn,.primary-btn,.item-actions button{border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:linear-gradient(#fff,var(--btn-bot));color:var(--btn-text)}
+.control-btn,.play-btn,.icon-btn,.round-btn{border-radius:50%}
+.icon-btn:hover,.small-btn:hover,.control-btn:hover{background:var(--panel2);color:var(--text)}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+button:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)!important}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+
+/* ===== 타이틀바 ===== */
+.titlebar{flex:none;z-index:5;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);-webkit-app-region:drag;user-select:none}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-title{font-size:15px;font-weight:700;letter-spacing:-0.01em;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heart{color:var(--accent)}
+.window-actions{display:flex;gap:7px;-webkit-app-region:no-drag}
+.icon-btn{width:28px;height:28px;font-size:13px}
+.icon-btn.close:hover{background:var(--danger);color:#fff}
+#lockBtn.active{background:var(--prim-top)}
+
+/* ===== 본문 / 카드 ===== */
+main{flex:1;min-height:0;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:13px}
+main>section{flex:none}
+.player-card,.playlist-section{background:var(--panel);border:2px solid var(--line);border-radius:15px;padding:12px;box-shadow:none}
+.player-card{border-radius:20px}
+
+/* ===== 플레이어 ===== */
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#08090d;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.video-wrap webview{width:100%;height:100%;border:0}
+.video-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-shadow:0 1px 4px #000;font-size:12px;pointer-events:none;background:var(--idle-img,none) center/cover no-repeat}
+.video-wrap:has(webview[src]) .video-fallback{display:none}
+#closeChannelBtn{position:absolute;top:6px;right:6px;z-index:5}
+.now-playing{display:flex;align-items:center;justify-content:space-between;padding:11px 2px 4px;gap:10px}
+.track-meta{flex:1;min-width:0}
+.track-meta .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np-actions{display:flex;gap:6px;flex:none}
+.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.6px;color:var(--ink);margin-bottom:5px}
+.current-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.muted,.hint{font-size:10px;color:var(--muted);margin-top:4px}
+.round-btn{width:32px;height:32px;flex:none}
+.seek-row{display:flex;align-items:center;gap:8px;font-size:9px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek-row input{flex:1;min-width:0;accent-color:var(--accent)}
+.seek-row:has(#speedSelect){margin-top:6px}
+#speedSelect{flex:1;min-width:0;margin-top:6px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:7px;padding:4px 0 6px}
+.control-btn{width:36px;height:36px;min-width:0;padding:0 5px;font-size:12px}
+#shuffleBtn,#repeatBtn,#backBtn,#forwardBtn{background:linear-gradient(#fff,var(--panel2))}
+.control-btn.active,#shuffleBtn.active,#repeatBtn.active{background:linear-gradient(var(--prim-top),var(--prim-bot));color:var(--on-accent)}
+.play-btn{width:52px;height:52px;font-size:18px;background:linear-gradient(var(--play-top),var(--play-bot));color:var(--on-accent);box-shadow:0 4px 0 var(--line),inset 0 3px 0 #ffffff80}
+.status-line{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:6px}
+
+/* ===== 슬라이더 ===== */
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+.seek-row input[type=range],.setting-row input[type=range]{height:22px;background:linear-gradient(var(--slider),var(--slider)) center/100% 7px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;cursor:pointer;background:var(--thumb) center/contain no-repeat}
+
+/* ===== 섹션 제목 / 입력 / 작은 버튼 ===== */
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:15px;margin:0;font-weight:750}
+.heading-actions{display:flex;gap:7px}
+.small-btn{padding:7px 9px;border-radius:99px;font-size:10px}
+.primary-btn{padding:8px 11px;border-radius:99px;font-size:10px;font-weight:750;background:linear-gradient(var(--prim-top),var(--prim-bot));color:var(--on-accent)}
+input[type=text],input[type=password],select{background:var(--panel2);color:var(--text);border:1.5px solid var(--line);border-radius:99px;padding:8px;font-size:10px;outline:none}
+input::placeholder{color:var(--muted)}
+
+/* ===== 재생목록 / 구독 목록 ===== */
+.playlist-toolbar{display:flex;gap:7px;margin-top:12px}
+.playlist-toolbar select{flex:1;min-width:0}
+.import-row{display:flex;gap:6px;margin-top:7px}
+.import-row input{flex:1;min-width:0}
+.playlist-items{display:flex;flex-direction:column;gap:5px;margin-top:9px;max-height:250px;overflow:auto;overflow-x:hidden}
+.compact-list{max-height:190px}
+.playlist-item{display:flex;align-items:center;gap:8px;padding:7px;border-radius:9px;background:var(--panel2);border:1px solid transparent;cursor:grab;min-width:0}
+.playlist-item.playing{border-color:var(--accent)}
+.playlist-item.dragging{opacity:.4}
+.thumb{width:54px;height:34px;object-fit:cover;border-radius:5px;background:#090a0d;flex:none}
+.item-info{flex:1;min-width:0}
+.item-title{font-size:10px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-sub{font-size:9px;color:var(--muted);margin-top:3px}
+.item-actions{display:flex;gap:2px}
+.item-actions button{padding:5px;font-size:11px;border-radius:5px}
+.item-actions button:hover{background:var(--panel);color:var(--text)}
+.personal-section .hint{line-height:1.5}
+
+/* ===== 설정 창 ===== */
+.setting-row{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:10px}
+.setting-row label{flex:1;color:var(--muted)}
+.setting-row select{min-width:115px}
+.setting-row input[type=range]{width:100px;accent-color:var(--accent)}
+.setting-row input[type=checkbox]{accent-color:var(--accent)}
+.api-row{align-items:flex-start;flex-direction:column}
+.api-row input{width:100%}
+.account-actions{display:flex;gap:7px}
+.account-status{font-size:10px;color:var(--muted);padding:5px 8px;border-radius:99px;background:var(--panel)}
+
+/* ===== 알림 / 대화상자 ===== */
+.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#090b10;color:white;padding:9px 13px;border-radius:9px;font-size:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+dialog{border:2px solid var(--line);border-radius:16px;background:var(--panel-solid);color:var(--text);width:min(280px,90vw)}
+dialog input{width:100%;margin:10px 0}
+
+/* ===== 화면 모드 ===== */
+body.pos-locked .titlebar,body.pos-locked .video-bar{-webkit-app-region:no-drag}
+body.mode-video-only .titlebar,body.mode-video-only .now-playing,body.mode-video-only .seek-row,body.mode-video-only .controls,body.mode-video-only .status-line,body.mode-video-only .playlist-section{display:none!important}
+body.mode-video-only main,body.mode-video-only .player-card,body.mode-video-only .video-wrap{padding:0;margin:0;border:0;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
+body.mode-video-only main{overflow:hidden}
+body.mode-audio-bar .video-wrap,body.mode-audio-bar .seek-row,body.mode-audio-bar .status-line,body.mode-audio-bar .playlist-section{display:none!important}
+body.mode-audio-bar main{padding:6px}
+body.mode-audio-bar .player-card{padding:6px 10px;border-radius:14px}
+body.mode-audio-bar .now-playing{padding:2px 0}
+body.mode-audio-bar .controls{margin-top:2px}
+
+/* 영상만 보기 상단 바 */
+.video-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:20;align-items:center;justify-content:space-between;padding:5px 8px;background:#000a;color:#fff;font-size:10px;-webkit-app-region:drag}
+.video-bar button{-webkit-app-region:no-drag;border-radius:99px;padding:3px 10px;font-size:10px;background:#fff;color:#7a4766}
+body.mode-video-only .video-bar{display:flex}
+
+/* ===== 팔레트 ===== */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.swatch{height:34px;border-radius:50%;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.swatch.on{outline:3px solid var(--text);outline-offset:2px}
+
+
+
+/* ===== 모바일 / PWA ===== */
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-text-size-adjust:100%}
+.titlebar{-webkit-app-region:no-drag}
+.video-wrap iframe{width:100%;height:100%;border:0;display:block}
+main{-webkit-overflow-scrolling:touch}
+input[type=text],input[type=password],select{font-size:16px}
+.control-btn{width:40px;height:40px}
+.icon-btn{width:34px;height:34px;font-size:16px}
+.small-btn,.primary-btn{padding:9px 12px;font-size:12px}
+.item-actions button{padding:8px 10px}
+.playlist-item{cursor:default}
+@media (max-width:380px){.control-btn{width:34px;height:34px}.play-btn{width:48px;height:48px}}
+
+/* ===== 미니 플레이어 ===== */
+.video-slot{position:relative;width:100%;aspect-ratio:16/9}
+.video-slot .video-wrap{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.mini-controls{display:none}
+.video-slot.mini-on .video-wrap{position:fixed;inset:auto;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:48vw;max-width:260px;height:auto;aspect-ratio:16/9;z-index:30;box-shadow:0 6px 18px #0008}
+.video-slot.mini-on .mini-controls{display:flex;position:absolute;left:0;right:0;bottom:0;justify-content:space-around;background:#000b;padding:2px 0;z-index:3}
+.mini-controls button{background:none;color:#fff;font-size:14px;padding:5px 9px;box-shadow:none;border:0}
+
+/* ===== 설정 오버레이 ===== */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--panel-solid,#fff);padding-top:env(safe-area-inset-top)}
+.overlay-bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.overlay iframe{flex:1;width:100%;border:0}
